@@ -31,6 +31,7 @@
         @include('components.public.whatsapp')
     </div>
 
+    <script src="{{ asset('assets/js/public.js') }}"></script>
     @stack('scripts')
 </body>
 
