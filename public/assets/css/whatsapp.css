@@ -1,0 +1,39 @@
+.whatsapp-float {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25d366;
+    color: var(--color-white);
+    border-radius: 50px;
+    font-size: 28px;
+    text-decoration: none;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float i {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+html.home-page .whatsapp-float {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html.home-page .whatsapp-float i {
+    position: static;
+    transform: none;
+    line-height: 1;
+}
+
+.whatsapp-float:hover {
+    background-color: #1ebe5d;
+    transform: scale(1.1);
+}

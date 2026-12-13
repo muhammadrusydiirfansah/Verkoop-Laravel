@@ -1,0 +1,195 @@
+<section class="hero-banner">
+
+    <div class="hero-container">
+
+        <!-- Bagian kiri -->
+        <div class="hero-description">
+
+            <div class="hero-badges">
+                <span>
+                    <i class="bi bi-shop"></i>
+                    Kantin KWU HMJ Kesehatan
+                </span>
+
+                <span>
+                    <i class="bi bi-patch-check"></i>
+                    Program Kerja Resmi HMJ Kesehatan
+                </span>
+            </div>
+
+            <h1>
+                Kantin Verkoop,<br>
+                Solusi Rasa Laparmu!
+            </h1>
+
+            <p>
+                Verkoop HMJ Kesehatan merupakan salah satu program
+                kerja yang berada di bawah naungan Himpunan Mahasiswa
+                Jurusan (HMJ) Kesehatan. Program kerja ini bertujuan
+                untuk memberikan motivasi dan pengalaman kepada
+                mahasiswa dalam mengembangkan potensi diri di bidang
+                kewirausahaan.
+                <span class="hero-background-badge">
+                    <i class="bi bi-stars"></i>
+                    Latar Belakang
+                </span>
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#tentang" class="hero-button">
+                    Tentang Kami
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+                <a href="{{ url('/alur-penitipan') }}" class="hero-button">
+                    <i class="bi bi-journal-text"></i>
+                    Alur Penitipan
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Bagian kanan -->
+        <div class="hero-showcase">
+
+            <div class="showcase-card">
+
+                <!-- Slide 1 -->
+                <div class="showcase-slide active">
+                    <img
+                        src="{{ asset('assets/images/banner/Higenis_sehat.jpg') }}"
+                        alt="Suasana Kantin Verkoop"
+                        class="showcase-image">
+
+                    <div class="showcase-content">
+                        <span class="showcase-badge">
+                            <i class="bi bi-shield-check"></i>
+                            Higienis & Sehat
+                        </span>
+
+                        <h2>Etalase Kantin Mandiri & Menu Pilihan</h2>
+
+                        <p>
+                            Sajian favorit mahasiswa seperti Tahu Kocek,
+                            Dimsum lembut, kudapan lezat, dan aneka roti
+                            segar setiap hari kuliah.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="showcase-slide">
+                    <img
+                        src="{{ asset('assets/images/banner/Kantin_verkoop.jpg') }}"
+                        alt="Suasana Kantin"
+                        class="showcase-image">
+
+                    <div class="showcase-content">
+                        <span class="showcase-badge">
+                            <i class="bi bi-shop"></i>
+                            Kantin Verkoop
+                        </span>
+
+                        <h2>Tempat Belanja Praktis Mahasiswa</h2>
+
+                        <p>
+                            Nikmati berbagai pilihan makanan dan kebutuhan
+                            mahasiswa dengan mudah di Kantin Verkoop.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="showcase-slide">
+                    <img
+                        src="{{ asset('assets/images/banner/Produk_pilihan.jpg') }}"
+                        alt="Produk Kantin Verkoop"
+                        class="showcase-image">
+
+                    <div class="showcase-content">
+                        <span class="showcase-badge">
+                            <i class="bi bi-bag-check"></i>
+                            Produk Pilihan
+                        </span>
+
+                        <h2>Beragam Produk untuk Kebutuhanmu</h2>
+
+                        <p>
+                            Temukan berbagai pilihan makanan ringan,
+                            minuman, dan kebutuhan lainnya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol navigasi -->
+                <button class="showcase-arrow prev" type="button" aria-label="Slide sebelumnya">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <button class="showcase-arrow next" type="button" aria-label="Slide berikutnya">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
+            </div>
+
+            <!-- Indikator -->
+            <div class="showcase-indicators">
+                <button class="active" type="button" aria-label="Slide 1"></button>
+                <button type="button" aria-label="Slide 2"></button>
+                <button type="button" aria-label="Slide 3"></button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Statistik -->
+    <div class="hero-statistics" data-aos="fade-up">
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="bi bi-shop-window"></i>
+            </div>
+
+            <div>
+                <h3>40+</h3>
+                <p>Menu Segar & ATK</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+                <h3>15+</h3>
+                <p>Mitra Konsinyasi</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="bi bi-shield-plus"></i>
+            </div>
+
+            <div>
+                <h3>100%</h3>
+                <p>Halal & Higienis</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="bi bi-cash-stack"></i>
+            </div>
+
+            <div>
+                <h3>QRIS</h3>
+                <p>Pembayaran Digital</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>

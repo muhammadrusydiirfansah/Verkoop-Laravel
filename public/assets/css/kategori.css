@@ -1,0 +1,254 @@
+
+/* =================================
+   CATEGORY SECTION
+================================= */
+
+.category-section {
+    position: relative;
+    width: 100%;
+    padding: var(--section-spacing) 0;
+    box-sizing: border-box;
+    background: var(--color-page-background);
+}
+
+/* Container */
+
+.category-container {
+    width: var(--container-width);
+    max-width: var(--container-max-width);
+
+    margin: 0 auto;
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.category-heading {
+    max-width: 700px;
+    margin: 0 auto var(--space-6);
+}
+
+.category-heading h2 {
+    text-align: center;
+
+    color: var(--color-secondary);
+    font-size: var(--font-size-section-title);
+
+    margin: 0 0 var(--space-4);
+}
+
+.category-heading p {
+    color: var(--color-text);
+
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    text-align: justify;
+
+    margin: 0;
+}
+
+/* =================================
+   CATEGORY LIST
+================================= */
+
+.category-list {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+/* Card */
+
+.category-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    min-height: 370px;
+
+    padding: var(--space-5);
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+
+    box-shadow: var(--shadow-card);
+
+    text-decoration: none;
+    box-sizing: border-box;
+
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-card-hover);
+}
+
+/* Card Content */
+
+.category-card-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.category-card-content {
+    width: 100%;
+    min-height: 140px;
+}
+
+/* Title and Icon */
+
+.category-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+}
+
+.category-title h3 {
+    color: var(--color-text);
+
+    font-size: 18px;
+    margin: 0;
+}
+
+.category-title i {
+    color: var(--color-primary);
+
+    font-size: 17px;
+
+    flex-shrink: 0;
+}
+
+/* Description */
+
+.category-card p {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-body);
+
+    line-height: 1.45;
+    text-align: justify;
+
+    margin: 0;
+}
+
+/* Warna judul kartu pertama */
+
+.category-card:first-child .category-title h3 {
+    color: var(--color-secondary);
+}
+
+/* =================================
+   BUTTON
+================================= */
+
+.category-footer {
+    display: flex;
+    justify-content: center;
+
+    margin-top: var(--space-6);
+}
+
+.category-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 9px 16px;
+
+    background: linear-gradient(90deg, var(--color-secondary), #301047);
+    color: var(--color-white);
+
+    border-radius: 7px;
+
+    font-size: var(--font-size-small);
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.category-more:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-3px);
+}
+
+.category-more i {
+    font-size: 12px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    .category-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-5);
+    }
+
+    .category-card {
+        min-height: 320px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .category-section {
+        padding: var(--section-spacing-mobile) 0;
+    }
+
+    .category-heading {
+        margin-bottom: var(--space-5);
+    }
+
+    .category-heading h2 {
+        font-size: 24px;
+    }
+
+    .category-heading p {
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .category-card {
+        min-height: 230px;
+        padding: var(--space-5);
+    }
+
+    .category-title h3 {
+        font-size: 19px;
+    }
+
+    .category-card p {
+        font-size: 13px;
+    }
+
+}

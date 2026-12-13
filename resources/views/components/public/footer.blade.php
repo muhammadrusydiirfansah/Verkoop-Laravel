@@ -1,0 +1,53 @@
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <a class="brand" href="{{ route('home') }}">
+                <img alt="Logo Verkoop" src="{{ asset('assets/images/logo.png') }}">
+                <div class="brand-text">
+                    <span class="brand-name">Verkoop</span>
+                    <span class="brand-tagline">Kantin Jurusan Kesehatan</span>
+                </div>
+            </a>
+            <p>
+                Program Kantin Jurusan Kesehatan Politeknik Negeri Jember, Menyediakan informasi produk, mitra, dan
+                layanan Verkoop untuk memudahkan mahasiswa dan mitra mendapatkan informasi yang dibutuhkan.
+            </p>
+        </div>
+
+        <div class="footer-navigation">
+            <div class="footer-nav-column">
+                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('home') }}#tentang">Tentang Kami</a>
+                <a href="{{ route('home') }}#kategori">Kategori Produk</a>
+                <a href="{{ route('home') }}#struktur">Struktur Organisasi</a>
+            </div>
+            <div class="footer-nav-column">
+                <a href="{{ url('/jadwal-penjaga') }}">Jadwal Penjaga</a>
+                <a href="{{ url('/produk') }}">Produk</a>
+                <a href="{{ url('/alur-penitipan') }}">Alur Penitipan Produk</a>
+            </div>
+        </div>
+
+        <div class="footer-contact">
+            <a href="https://www.youtube.com/@hmjkesehatanpolije2026" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-youtube"></i>
+                <span>@hmjkesehatanpolije2026</span>
+            </a>
+            <a href="https://www.tiktok.com/@hmjkesehatan.polije" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-tiktok"></i>
+                <span>@hmjkesehatan.polije</span>
+            </a>
+            <a href="https://www.instagram.com/kwu.hmjkesehatan/" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-instagram"></i>
+                <span>@kwu.hmjkesehatan</span>
+            </a>
+            <a href="mailto:hmj.kesehatan@polije.ac.id">
+                <i class="bi bi-envelope"></i>
+                <span>hmj.kesehatan@polije.ac.id</span>
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 &middot; Verkoop &middot; All rights reserved</p>
+    </div>
+</footer>

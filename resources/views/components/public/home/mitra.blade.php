@@ -1,0 +1,42 @@
+<section class="partner-section" data-aos="fade">
+
+    <div class="partner-container">
+
+        <div class="partner-content">
+
+            <!-- Teks Ajakan -->
+            <div class="partner-text">
+
+                <span class="partner-label">
+                    <i class="bi bi-megaphone"></i>
+                    Peluang Wirausaha Mahasiswa
+                </span>
+
+                <h2>
+                    Mari Menjadi Mitra Kantin Verkoop,
+                    Titipkan Produk Anda di Sini!
+                </h2>
+
+                <p>
+                    Kami membuka kemitraan konsinyasi bagi seluruh mahasiswa
+                    dan civitas akademika Jurusan Kesehatan Polije, maupun
+                    masyarakat umum dengan alur seleksi yang mudah, higienis, serta
+                    laporan penjualan transparan.
+                </p>
+
+            </div>
+
+            <!-- Tombol Alur Penitipan -->
+            <a href="{{ url('/alur-penitipan') }}" class="partner-button">
+
+                <i class="bi bi-journal-text"></i>
+
+                <span>Alur Penitipan</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
