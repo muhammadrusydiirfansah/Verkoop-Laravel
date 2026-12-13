@@ -1,0 +1,283 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\WebsiteInformation;
+use Illuminate\Database\Seeder;
+
+class WebsiteInformationSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $information = [
+            [
+                'slug' => 'site-brand',
+                'section' => 'site',
+                'label' => 'Verkoop',
+                'title' => 'Kantin Jurusan Kesehatan',
+                'sort_order' => 0,
+            ],
+            [
+                'slug' => 'site-operating-hours',
+                'section' => 'site',
+                'label' => 'Jam operasional',
+                'content' => 'Senin – Jumat | 07.00 – 15.00 WIB',
+                'icon' => 'bi-clock',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'site-location',
+                'section' => 'site',
+                'label' => 'Lokasi',
+                'content' => 'Kantin Jurusan Kesehatan, Politeknik Negeri Jember',
+                'icon' => 'bi-geo-alt-fill',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'home-hero-badge-canteen',
+                'section' => 'home',
+                'label' => 'Kantin KWU HMJ Kesehatan',
+                'icon' => 'bi-shop',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'home-hero-badge-program',
+                'section' => 'home',
+                'label' => 'Program Kerja Resmi HMJ Kesehatan',
+                'icon' => 'bi-patch-check',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'home-hero-background-label',
+                'section' => 'home',
+                'label' => 'Latar Belakang',
+                'icon' => 'bi-stars',
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'home-hero',
+                'section' => 'home',
+                'title' => 'Kantin Verkoop, Solusi Rasa Laparmu!',
+                'content' => 'Verkoop HMJ Kesehatan merupakan salah satu program kerja yang berada di bawah naungan Himpunan Mahasiswa Jurusan (HMJ) Kesehatan. Program kerja ini bertujuan untuk memberikan motivasi dan pengalaman kepada mahasiswa dalam mengembangkan potensi diri di bidang kewirausahaan.',
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'about-intro',
+                'section' => 'about',
+                'title' => 'Tentang Kami',
+                'content' => 'Mengenal lebih dekat identitas, aktivitas, serta peran Verkoop HMJ Kesehatan sebagai wadah pengembangan kewirausahaan mahasiswa Jurusan Kesehatan Politeknik Negeri Jember.',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'about-identity',
+                'section' => 'about',
+                'label' => 'IDENTITAS',
+                'title' => 'Arti “Verkoop”',
+                'content' => 'Verkoop diambil dari bahasa Belanda yang memiliki arti "penjualan". Verkoop HMJ Kesehatan adalah sebuah ruang yang difungsikan sebagai wadah kegiatan transaksi jual beli. Verkoop HMJ Kesehatan merupakan salah satu program kerja di bawah naungan HMJ Kesehatan yang bertujuan untuk memberikan motivasi, pengalaman, serta menumbuhkan jiwa kewirausahaan.',
+                'icon' => 'bi-shop',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'about-activities',
+                'section' => 'about',
+                'label' => 'AKTIVITAS',
+                'title' => 'Aktivitas dan Kemitraan',
+                'content' => 'Verkoop HMJ Kesehatan berkaitan dengan aktivitas transaksi jual beli antara pembeli dan penjual, serta kerja sama antara penjual dan mitra. Seluruh aktivitas transaksi dilakukan oleh individu atau kelompok yang menawarkan produk melalui pertukaran barang atau jasa dengan sejumlah uang, dan saling menguntungkan bagi setiap pihak yang terlibat.',
+                'icon' => 'bi-bag',
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'categories-intro',
+                'section' => 'categories',
+                'title' => 'Kategori Produk',
+                'content' => 'Temukan berbagai pilihan produk unggulan Verkoop HMJ Kesehatan yang tersedia dalam beragam kategori, mulai dari makanan, minuman, snack, hingga alat tulis untuk memenuhi kebutuhan sehari-hari.',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'organization-intro',
+                'section' => 'organization',
+                'title' => 'Struktur Organisasi',
+                'content' => 'Dikelola secara berdedikasi oleh Departemen Kewirausahaan (KWU) Himpunan Mahasiswa Jurusan Kesehatan Politeknik Negeri Jember.',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'partners-cta',
+                'section' => 'partners',
+                'label' => 'Peluang Wirausaha Mahasiswa',
+                'title' => 'Mari Menjadi Mitra Kantin Verkoop, Titipkan Produk Anda di Sini!',
+                'content' => 'Kami membuka kemitraan konsinyasi bagi seluruh mahasiswa dan civitas akademika Jurusan Kesehatan Polije, maupun masyarakat umum dengan alur seleksi yang mudah, higienis, serta laporan penjualan transparan.',
+                'icon' => 'bi-megaphone',
+                'url' => 'pages/alur.html',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'organization-join-cta',
+                'section' => 'organization',
+                'title' => 'Ingin Menjadi Mitra Verkoop?',
+                'label' => 'Alur Penitipan',
+                'icon' => 'bi-journal-text',
+                'url' => 'pages/alur.html',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'schedule-intro',
+                'section' => 'schedule',
+                'title' => 'Jadwal Penjaga',
+                'content' => 'Kantin Verkoop Jurusan Kesehatan dikelola dan dijaga oleh Departemen Kewirausahaan (KWU) sebagai penanggung jawab utama dalam menjalankan operasional kantin setiap hari. Dalam pelaksanaannya, Departemen KWU juga dibantu oleh departemen lainnya melalui pembagian jadwal jaga yang disesuaikan dengan kebutuhan serta kesepakatan internal masing-masing departemen.',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'consignment-intro',
+                'section' => 'consignment',
+                'title' => 'Alur Penitipan',
+                'content' => 'Panduan lengkap dan transparan bagi mahasiswa atau mitra umum yang ingin menitipkan produk kuliner maupun merchandise di Kantin Verkoop HMJ Kesehatan.',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'consignment-step-1',
+                'section' => 'consignment_steps',
+                'label' => 'Langkah Pertama',
+                'title' => 'Tahap 1 : Menghubungi Koordinator',
+                'content' => 'Calon mitra menghubungi koordinator Verkoop untuk menyampaikan keinginan menitipkan produk dan menanyakan prosedur serta ketersediaan slot yang berlaku.',
+                'icon' => 'bi-chat-square-text',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'consignment-step-2',
+                'section' => 'consignment_steps',
+                'label' => 'Langkah Kedua',
+                'title' => 'Tahap 2 : Pengisian Formulir',
+                'content' => 'Calon mitra mengisi formulir yang tersedia dengan memindai QR code atau mengakses link yang diberikan koordinator Verkoop untuk melengkapi data diri serta informasi produk yang akan dititipkan (nama produk, harga jual, daya tahan, dan kuota harian).',
+                'icon' => 'bi-clipboard',
+                'image_path' => 'assets/images/alur/qr-code.png',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'consignment-step-3',
+                'section' => 'consignment_steps',
+                'label' => 'Langkah Ketiga',
+                'title' => 'Tahap 3 : Verifikasi dan Konfirmasi',
+                'content' => 'Koordinator Verkoop memeriksa data dan informasi produk yang telah diisi dan melakukan konfirmasi kepada calon mitra terkait kelayakan dan harga jual.',
+                'icon' => 'bi-clipboard-check',
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'consignment-step-4',
+                'section' => 'consignment_steps',
+                'label' => 'Langkah Keempat',
+                'title' => 'Tahap 4 : Persetujuan',
+                'content' => 'Setelah data dan informasi produk dikonfirmasi, koordinator dan calon mitra melanjutkan ke tahap persetujuan penitipan produk sesuai ketentuan bagi hasil yang berlaku.',
+                'icon' => 'bi-people',
+                'sort_order' => 4,
+            ],
+            [
+                'slug' => 'consignment-step-5',
+                'section' => 'consignment_steps',
+                'label' => 'Langkah Kelima',
+                'title' => 'Tahap 5 : Penyerahan Produk',
+                'content' => 'Setelah mendapatkan persetujuan, mitra menyerahkan produk kepada pihak Verkoop untuk diproses dan dicatat dalam buku inventaris harian.',
+                'icon' => 'bi-box-seam',
+                'sort_order' => 5,
+            ],
+            [
+                'slug' => 'consignment-step-6',
+                'section' => 'consignment_steps',
+                'label' => 'Langkah Keenam',
+                'title' => 'Tahap 6 : Display dan Penjualan',
+                'content' => 'Produk yang telah diterima didata oleh pihak Verkoop, kemudian dipersiapkan untuk dipajang atau dipasarkan di etalase kantin agar dapat dibeli oleh konsumen.',
+                'icon' => 'bi-shop',
+                'sort_order' => 6,
+            ],
+            [
+                'slug' => 'consignment-criteria-heading',
+                'section' => 'consignment_criteria',
+                'label' => 'Standar Penjualan',
+                'title' => 'Kriteria Produk',
+                'icon' => 'bi-megaphone',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'consignment-criteria-1',
+                'section' => 'consignment_criteria',
+                'content' => 'Produk memiliki kualitas yang baik, layak digunakan atau dikonsumsi, serta tidak mengalami kerusakan.',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'consignment-criteria-2',
+                'section' => 'consignment_criteria',
+                'content' => 'Produk aman bagi konsumen, dan tidak mengandung bahan berbahaya.',
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'consignment-criteria-3',
+                'section' => 'consignment_criteria',
+                'content' => 'Produk memiliki kemasan yang bersih, rapi, informatif, dan menarik.',
+                'sort_order' => 4,
+            ],
+            [
+                'slug' => 'consignment-criteria-4',
+                'section' => 'consignment_criteria',
+                'content' => 'Produk memiliki harga yang wajar, serta nilai atau keunikan yang dapat menarik minat pembeli.',
+                'sort_order' => 5,
+            ],
+            [
+                'slug' => 'footer-description',
+                'section' => 'footer',
+                'content' => 'Program Kantin Jurusan Kesehatan Politeknik Negeri Jember, Menyediakan informasi produk, mitra, dan layanan Verkoop untuk memudahkan mahasiswa dan mitra mendapatkan informasi yang dibutuhkan.',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'footer-copyright',
+                'section' => 'footer',
+                'content' => 'All rights reserved',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'contact-youtube',
+                'section' => 'contact',
+                'label' => '@hmjkesehatanpolije2026',
+                'icon' => 'bi-youtube',
+                'url' => 'https://www.youtube.com/@hmjkesehatanpolije2026',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'contact-tiktok',
+                'section' => 'contact',
+                'label' => '@hmjkesehatan.polije',
+                'icon' => 'bi-tiktok',
+                'url' => 'https://www.tiktok.com/@hmjkesehatan.polije',
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'contact-instagram',
+                'section' => 'contact',
+                'label' => '@kwu.hmjkesehatan',
+                'icon' => 'bi-instagram',
+                'url' => 'https://www.instagram.com/kwu.hmjkesehatan/',
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'contact-email',
+                'section' => 'contact',
+                'label' => 'hmj.kesehatan@polije.ac.id',
+                'icon' => 'bi-envelope',
+                'url' => 'mailto:hmj.kesehatan@polije.ac.id',
+                'sort_order' => 4,
+            ],
+            [
+                'slug' => 'contact-whatsapp',
+                'section' => 'contact',
+                'label' => 'WhatsApp',
+                'icon' => 'bi-whatsapp',
+                'url' => 'https://wa.me/6285336199693?text=Halo%20Verkoop,%20saya%20ingin%20bertanya.',
+                'sort_order' => 5,
+            ],
+        ];
+
+        foreach ($information as $item) {
+            $item['is_published'] = true;
+
+            WebsiteInformation::firstOrCreate(['slug' => $item['slug']], $item);
+        }
+    }
+}

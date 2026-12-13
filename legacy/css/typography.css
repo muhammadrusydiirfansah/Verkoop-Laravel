@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap");
+
+:root {
+    --color-primary: #fe1413;
+    --color-primary-dark: #a20d3c;
+    --color-secondary: #000b57;
+    --color-page-background: #f1f3ff;
+    --color-white: #ffffff;
+    --color-text: #222222;
+    --color-text-muted: #777b8c;
+    --color-border: #e4e6ef;
+
+    --font-body: "Poppins", Arial, sans-serif;
+    --font-heading: "Inter", Arial, sans-serif;
+    --font-size-body: 14px;
+    --font-size-small: 12px;
+    --font-size-section-title: clamp(24px, 2.2vw, 32px);
+    --font-weight-body: 500;
+    --font-weight-heading: 700;
+    --line-height-body: 1.5;
+
+    --container-width: 92%;
+    --container-max-width: 1200px;
+    --section-spacing: 48px;
+    --section-spacing-mobile: 32px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --radius-card: 12px;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.1);
+    --shadow-card-hover: 0 7px 18px rgba(16, 27, 97, 0.1);
+}
+
+body,
+p,
+span,
+a,
+button,
+input,
+select,
+textarea,
+label,
+li,
+td,
+th,
+small {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-body);
+}
+
+h1,
+h2,
+h3,
+h1 *,
+h2 *,
+h3 * {
+    font-family: var(--font-heading);
+}
+
+h1,
+h1 * {
+    font-weight: 800;
+}
+
+h2,
+h2 *,
+h3,
+h3 * {
+    font-weight: var(--font-weight-heading);
+}
+
+.main-header .brand,
+.main-header .brand-name,
+.main-header .brand-tagline,
+.main-nav a,
+.main-footer .brand,
+.main-footer .brand-name,
+.main-footer .brand-tagline,
+.footer-navigation a,
+.footer-contact a,
+.footer-contact span {
+    font-family: var(--font-heading);
+}
+
+button,
+.product-pagination,
+.pagination-arrow,
+.pagination-number,
+.pagination-ellipsis,
+.hero-button,
+.category-more,
+.join-button,
+.partner-button,
+.detail-back,
+.related-heading a,
+.product-detail-button,
+.related-detail-button,
+.showcase-arrow,
+.showcase-badge,
+.hero-badges,
+.hero-badges span,
+.about-label,
+.flow-label,
+.partner-label,
+.detail-product-status,
+.product-search,
+.product-search input,
+.product-search input::placeholder,
+.product-filter,
+.product-filter select,
+.product-filter select option,
+.search-box,
+.search-box input,
+.search-box input::placeholder,
+.filter-box,
+.filter-box select,
+.filter-box select option,
+.category-heading h2,
+.category-title h3,
+.category-name {
+    font-family: var(--font-heading);
+}
+
+.bi,
+[class^="bi-"],
+[class*=" bi-"] {
+    font-family: "bootstrap-icons" !important;
+}

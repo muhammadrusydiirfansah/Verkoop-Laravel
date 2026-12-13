@@ -1,0 +1,189 @@
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= KONTEN ================= */
+.penjaga-content {
+    padding: 40px 50px;
+    min-width: 0;
+}
+
+.page-title {
+    margin-bottom: 28px;
+}
+
+.page-title h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* ================= TOOLBAR ================= */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 320px;
+    height: 44px;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.search-box i {
+    color: #777;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.btn-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    background: #333;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-tambah:hover {
+    background: #4a4a4a;
+}
+
+/* ================= TABEL ================= */
+.table-card {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+}
+
+.penjaga-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.penjaga-table th,
+.penjaga-table td {
+    padding: 17px 20px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.penjaga-table th {
+    background: #f0f0f0;
+    color: #333;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.penjaga-table td {
+    color: #555;
+}
+
+.penjaga-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.penjaga-table tbody tr:hover {
+    background: #fafafa;
+}
+
+/* ================= AKSI ================= */
+.aksi-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-aksi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+}
+
+.btn-aksi:hover {
+    opacity: 0.8;
+}
+
+.btn-aksi.edit {
+    background: #e8e8e8;
+    color: #333;
+}
+
+.btn-aksi.hapus {
+    background: #333;
+    color: #fff;
+}
+
+/* ================= RESPONSIF ================= */
+@media (max-width: 900px) {
+    .penjaga-content {
+        padding: 28px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .penjaga-content {
+        padding: 24px 16px;
+    }
+
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .btn-tambah {
+        width: 100%;
+    }
+
+    .page-title h2 {
+        font-size: 20px;
+    }
+}
