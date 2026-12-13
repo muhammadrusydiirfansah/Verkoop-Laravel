@@ -22,6 +22,7 @@ class PublicHomeTest extends TestCase
             ->assertSee(asset('assets/images/banner/Higenis_sehat.jpg'), false)
             ->assertSee(asset('assets/images/kategori/Kategori_Makanan_Berat.jpg'), false)
             ->assertSee(asset('assets/images/struktur/struktur1.png'), false)
+            ->assertSee(route('products.index', ['category' => 'makanan-berat']), false)
             ->assertSee('https://wa.me/6285336199693', false);
     }
 }

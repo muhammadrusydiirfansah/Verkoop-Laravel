@@ -19,7 +19,7 @@
         <div class="category-list" data-aos="fade-up">
 
             <!-- Makanan -->
-            <a href="{{ url('/produk') }}" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'makanan-berat']) }}" class="category-card">
                 <img
                     src="{{ asset('assets/images/kategori/Kategori_Makanan_Berat.jpg') }}"
                     alt="Makanan Berat"
@@ -39,7 +39,7 @@
             </a>
 
             <!-- Snack -->
-            <a href="{{ url('/produk') }}" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'makanan-ringan']) }}" class="category-card">
                 <img
                     src="{{ asset('assets/images/kategori/Kategori_Makanan_Ringan.jpg') }}"
                     alt="Snack"
@@ -59,7 +59,7 @@
             </a>
 
             <!-- Minuman -->
-            <a href="{{ url('/produk') }}" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'minuman']) }}" class="category-card">
                 <img
                     src="{{ asset('assets/images/kategori/Kategori_Minuman.jpg') }}"
                     alt="Minuman"
@@ -80,7 +80,7 @@
             </a>
 
             <!-- Alat Tulis -->
-            <a href="{{ url('/produk') }}" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'alat-tulis']) }}" class="category-card">
                 <img
                     src="{{ asset('assets/images/kategori/Kategori_Alat_Tulis.jpg') }}"
                     alt="Alat Tulis"
