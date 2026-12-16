@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\PublicHomeController;
 use App\Http\Controllers\PublicProductController;
@@ -16,6 +17,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::resource('categories', CategoryController::class)->except(['show']);
+        Route::patch('/categories/{category}/status', [CategoryController::class, 'toggleStatus'])
+            ->name('categories.status');
         Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     });
 });

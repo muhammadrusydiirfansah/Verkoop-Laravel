@@ -28,6 +28,12 @@
                     <i class="bi bi-grid-1x2"></i>
                     <span>Dashboard</span>
                 </a>
+                <a class="admin-sidebar-link {{ request()->routeIs('admin.categories.*') ? 'is-active' : '' }}"
+                    href="{{ route('admin.categories.index') }}"
+                    @if (request()->routeIs('admin.categories.*')) aria-current="page" @endif>
+                    <i class="bi bi-tags"></i>
+                    <span>Kategori</span>
+                </a>
             </nav>
 
             <div class="admin-sidebar-footer">
@@ -76,7 +82,11 @@
                 <nav class="admin-breadcrumb" aria-label="Breadcrumb">
                     <a href="{{ route('admin.dashboard') }}">Admin</a>
                     <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                    <span aria-current="page">@yield('breadcrumb', 'Dashboard')</span>
+                    @hasSection('breadcrumb-items')
+                        @yield('breadcrumb-items')
+                    @else
+                        <span aria-current="page">@yield('breadcrumb', 'Dashboard')</span>
+                    @endif
                 </nav>
 
                 @if (session('status'))
