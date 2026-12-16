@@ -34,6 +34,12 @@
                     <i class="bi bi-tags"></i>
                     <span>Kategori</span>
                 </a>
+                <a class="admin-sidebar-link {{ request()->routeIs('admin.partners.*') ? 'is-active' : '' }}"
+                    href="{{ route('admin.partners.index') }}"
+                    @if (request()->routeIs('admin.partners.*')) aria-current="page" @endif>
+                    <i class="bi bi-people"></i>
+                    <span>Mitra</span>
+                </a>
             </nav>
 
             <div class="admin-sidebar-footer">
