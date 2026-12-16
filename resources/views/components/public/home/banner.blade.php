@@ -2,36 +2,36 @@
 
     <div class="hero-container">
 
-        <!-- Bagian kiri -->
         <div class="hero-description">
 
             <div class="hero-badges">
-                <span>
-                    <i class="bi bi-shop"></i>
-                    Kantin KWU HMJ Kesehatan
-                </span>
-
-                <span>
-                    <i class="bi bi-patch-check"></i>
-                    Program Kerja Resmi HMJ Kesehatan
-                </span>
+                @forelse ($heroBadges as $badge)
+                    <span>
+                        @if ($badge->icon)
+                            <i class="bi {{ $badge->icon }}"></i>
+                        @endif
+                        {{ $badge->label }}
+                    </span>
+                @empty
+                    <span><i class="bi bi-shop"></i>Kantin KWU HMJ Kesehatan</span>
+                    <span><i class="bi bi-patch-check"></i>Program Kerja Resmi HMJ Kesehatan</span>
+                @endforelse
             </div>
 
             <h1>
-                Kantin Verkoop,<br>
-                Solusi Rasa Laparmu!
+                {{ $heroTitleFirstLine }}
+                @if ($heroTitleSecondLine)
+                    <br>{{ $heroTitleSecondLine }}
+                @endif
             </h1>
 
             <p>
-                Verkoop HMJ Kesehatan merupakan salah satu program
-                kerja yang berada di bawah naungan Himpunan Mahasiswa
-                Jurusan (HMJ) Kesehatan. Program kerja ini bertujuan
-                untuk memberikan motivasi dan pengalaman kepada
-                mahasiswa dalam mengembangkan potensi diri di bidang
-                kewirausahaan.
+                {{ $homeInformation->get('home-hero')?->content ?? 'Verkoop HMJ Kesehatan merupakan salah satu program kerja yang berada di bawah naungan Himpunan Mahasiswa Jurusan (HMJ) Kesehatan. Program kerja ini bertujuan untuk memberikan motivasi dan pengalaman kepada mahasiswa dalam mengembangkan potensi diri di bidang kewirausahaan.' }}
                 <span class="hero-background-badge">
-                    <i class="bi bi-stars"></i>
-                    Latar Belakang
+                    @if ($homeInformation->get('home-hero-background-label')?->icon)
+                        <i class="bi {{ $homeInformation->get('home-hero-background-label')->icon }}"></i>
+                    @endif
+                    {{ $homeInformation->get('home-hero-background-label')?->label ?? 'Latar Belakang' }}
                 </span>
             </p>
 
@@ -41,7 +41,7 @@
                     <i class="bi bi-arrow-up-right"></i>
                 </a>
 
-                <a href="{{ url('/alur-penitipan') }}" class="hero-button">
+                <a href="{{ route('consignment.index') }}" class="hero-button">
                     <i class="bi bi-journal-text"></i>
                     Alur Penitipan
                 </a>
@@ -49,79 +49,50 @@
 
         </div>
 
-        <!-- Bagian kanan -->
         <div class="hero-showcase">
 
             <div class="showcase-card">
 
-                <!-- Slide 1 -->
-                <div class="showcase-slide active">
-                    <img
-                        src="{{ asset('assets/images/banner/Higenis_sehat.jpg') }}"
-                        alt="Suasana Kantin Verkoop"
-                        class="showcase-image">
+                @forelse ($banners as $banner)
+                    <div class="showcase-slide {{ $loop->first ? 'active' : '' }}">
+                        @if ($banner->public_image_path)
+                            <img
+                                src="{{ asset($banner->public_image_path) }}"
+                                alt="{{ $banner->image_alt ?: $banner->title }}"
+                                class="showcase-image">
+                        @else
+                            <div class="showcase-image showcase-image-placeholder" aria-hidden="true">
+                                <i class="bi bi-image"></i>
+                            </div>
+                        @endif
 
-                    <div class="showcase-content">
-                        <span class="showcase-badge">
-                            <i class="bi bi-shield-check"></i>
-                            Higienis & Sehat
-                        </span>
+                        <div class="showcase-content">
+                            @if ($banner->badge)
+                                <span class="showcase-badge">
+                                    <i class="bi bi-shield-check"></i>
+                                    {{ $banner->badge }}
+                                </span>
+                            @endif
 
-                        <h2>Etalase Kantin Mandiri & Menu Pilihan</h2>
+                            <h2>{{ $banner->title }}</h2>
 
-                        <p>
-                            Sajian favorit mahasiswa seperti Tahu Kocek,
-                            Dimsum lembut, kudapan lezat, dan aneka roti
-                            segar setiap hari kuliah.
-                        </p>
+                            @if ($banner->description)
+                                <p>{{ $banner->description }}</p>
+                            @endif
+                        </div>
                     </div>
-                </div>
-
-                <!-- Slide 2 -->
-                <div class="showcase-slide">
-                    <img
-                        src="{{ asset('assets/images/banner/Kantin_verkoop.jpg') }}"
-                        alt="Suasana Kantin"
-                        class="showcase-image">
-
-                    <div class="showcase-content">
-                        <span class="showcase-badge">
-                            <i class="bi bi-shop"></i>
-                            Kantin Verkoop
-                        </span>
-
-                        <h2>Tempat Belanja Praktis Mahasiswa</h2>
-
-                        <p>
-                            Nikmati berbagai pilihan makanan dan kebutuhan
-                            mahasiswa dengan mudah di Kantin Verkoop.
-                        </p>
+                @empty
+                    <div class="showcase-slide active">
+                        <div class="showcase-image showcase-image-placeholder" aria-hidden="true">
+                            <i class="bi bi-shop-window"></i>
+                        </div>
+                        <div class="showcase-content">
+                            <span class="showcase-badge"><i class="bi bi-shop"></i>Verkoop</span>
+                            <h2>Informasi banner belum tersedia</h2>
+                        </div>
                     </div>
-                </div>
+                @endforelse
 
-                <!-- Slide 3 -->
-                <div class="showcase-slide">
-                    <img
-                        src="{{ asset('assets/images/banner/Produk_pilihan.jpg') }}"
-                        alt="Produk Kantin Verkoop"
-                        class="showcase-image">
-
-                    <div class="showcase-content">
-                        <span class="showcase-badge">
-                            <i class="bi bi-bag-check"></i>
-                            Produk Pilihan
-                        </span>
-
-                        <h2>Beragam Produk untuk Kebutuhanmu</h2>
-
-                        <p>
-                            Temukan berbagai pilihan makanan ringan,
-                            minuman, dan kebutuhan lainnya.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Tombol navigasi -->
                 <button class="showcase-arrow prev" type="button" aria-label="Slide sebelumnya">
                     <i class="bi bi-chevron-left"></i>
                 </button>
@@ -132,64 +103,34 @@
 
             </div>
 
-            <!-- Indikator -->
             <div class="showcase-indicators">
-                <button class="active" type="button" aria-label="Slide 1"></button>
-                <button type="button" aria-label="Slide 2"></button>
-                <button type="button" aria-label="Slide 3"></button>
+                @forelse ($banners as $banner)
+                    <button class="{{ $loop->first ? 'active' : '' }}" type="button" aria-label="Slide {{ $loop->iteration }}"></button>
+                @empty
+                    <button class="active" type="button" aria-label="Slide 1"></button>
+                @endforelse
             </div>
 
         </div>
 
     </div>
 
-    <!-- Statistik -->
-    <div class="hero-statistics" data-aos="fade-up">
-
-        <div class="stat-item">
-            <div class="stat-icon">
-                <i class="bi bi-shop-window"></i>
-            </div>
-
-            <div>
-                <h3>40+</h3>
-                <p>Menu Segar & ATK</p>
-            </div>
+    @if ($statistics->isNotEmpty())
+        <div class="hero-statistics" data-aos="fade-up">
+            @foreach ($statistics as $statistic)
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        @if ($statistic->icon)
+                            <i class="bi {{ $statistic->icon }}"></i>
+                        @endif
+                    </div>
+                    <div>
+                        <h3>{{ $statistic->homepage_display_value }}</h3>
+                        <p>{{ $statistic->label }}</p>
+                    </div>
+                </div>
+            @endforeach
         </div>
-
-        <div class="stat-item">
-            <div class="stat-icon">
-                <i class="bi bi-people"></i>
-            </div>
-
-            <div>
-                <h3>15+</h3>
-                <p>Mitra Konsinyasi</p>
-            </div>
-        </div>
-
-        <div class="stat-item">
-            <div class="stat-icon">
-                <i class="bi bi-shield-plus"></i>
-            </div>
-
-            <div>
-                <h3>100%</h3>
-                <p>Halal & Higienis</p>
-            </div>
-        </div>
-
-        <div class="stat-item">
-            <div class="stat-icon">
-                <i class="bi bi-cash-stack"></i>
-            </div>
-
-            <div>
-                <h3>QRIS</h3>
-                <p>Pembayaran Digital</p>
-            </div>
-        </div>
-
-    </div>
+    @endif
 
 </section>

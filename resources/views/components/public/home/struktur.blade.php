@@ -4,119 +4,58 @@
 
         <!-- Heading -->
         <div class="structure-heading" data-aos="fade-up">
-            <h2>Struktur Organisasi</h2>
-
-            <p>
-                Dikelola secara berdedikasi oleh Departemen Kewirausahaan
-                (KWU) Himpunan Mahasiswa Jurusan Kesehatan Politeknik
-                Negeri Jember.
-            </p>
+            <h2>{{ $homeInformation->get('organization-intro')?->title ?? 'Struktur Organisasi' }}</h2>
+            <p>{{ $homeInformation->get('organization-intro')?->content ?? 'Dikelola secara berdedikasi oleh Departemen Kewirausahaan (KWU) Himpunan Mahasiswa Jurusan Kesehatan Politeknik Negeri Jember.' }}</p>
         </div>
 
-        <!-- Koordinator -->
-        <div class="coordinator-card" data-aos="fade-up">
-
-            <div class="coordinator-image">
-                <img src="{{ asset('assets/images/struktur/struktur2.png') }}" alt="Shafira Maharani A.">
-            </div>
-
-            <div class="coordinator-info">
-                <h3>Shafira Maharani A.</h3>
-                <h4>Koordinator Departemen Kewirausahaan</h4>
-
-                <p>
-                    Dikelola secara berdedikasi oleh Departemen
-                    Kewirausahaan (KWU) Himpunan Mahasiswa Jurusan
-                    Kesehatan Politeknik Negeri Jember.
-                </p>
-            </div>
-
-        </div>
-
-        <!-- Anggota -->
-        <div class="members-container">
-
-            <div class="member-card" data-aos="fade-up">
-                <div class="member-image">
-                    <img src="{{ asset('assets/images/struktur/struktur1.png') }}" alt="Fanisa Riski Ayu W.">
+        @if ($coordinator)
+            <div class="coordinator-card" data-aos="fade-up">
+                <div class="coordinator-image">
+                    @if ($coordinator->public_image_path)
+                        <img src="{{ asset($coordinator->public_image_path) }}" alt="{{ $coordinator->name }}">
+                    @else
+                        <span class="structure-image-placeholder" aria-hidden="true"><i class="bi bi-person"></i></span>
+                    @endif
                 </div>
-                <div class="member-info">
-                    <h3>Fanisa Riski Ayu W.</h3>
-                    <p>Co. Program Verkoop</p>
+                <div class="coordinator-info">
+                    <h3>{{ $coordinator->name }}</h3>
+                    <h4>{{ $coordinator->position }}</h4>
+                    @if ($coordinator->description)
+                        <p>{{ $coordinator->description }}</p>
+                    @endif
                 </div>
             </div>
+        @endif
 
-            <div class="member-card" data-aos="fade-up">
-                <div class="member-image">
-                    <img src="{{ asset('assets/images/struktur/struktur3.png') }}" alt="Hasanah Nur Ana">
-                </div>
-                <div class="member-info">
-                    <h3>Hasanah Nur Ana</h3>
-                    <p>Anggota Dept. Kewirausahaan</p>
+        @if ($coordinator || $members->isNotEmpty())
+            <div class="members-container">
+                @foreach ($members as $member)
+                    <div class="member-card" data-aos="fade-up">
+                        <div class="member-image">
+                            @if ($member->public_image_path)
+                                <img src="{{ asset($member->public_image_path) }}" alt="{{ $member->name }}">
+                            @else
+                                <span class="structure-image-placeholder" aria-hidden="true"><i class="bi bi-person"></i></span>
+                            @endif
+                        </div>
+                        <div class="member-info">
+                            <h3>{{ $member->name }}</h3>
+                            <p>{{ $member->position }}</p>
+                        </div>
+                    </div>
+                @endforeach
+
+                <div class="join-card" data-aos="fade-up">
+                    <h3>{{ $homeInformation->get('organization-join-cta')?->title ?? 'Ingin Menjadi Mitra Verkoop?' }}</h3>
+                    <a href="{{ route('consignment.index') }}" class="join-button">
+                        <i class="bi {{ $homeInformation->get('organization-join-cta')?->icon ?? 'bi-journal-text' }}"></i>
+                        {{ $homeInformation->get('organization-join-cta')?->label ?? 'Alur Penitipan' }}
+                    </a>
                 </div>
             </div>
-
-            <div class="member-card" data-aos="fade-up">
-                <div class="member-image">
-                    <img src="{{ asset('assets/images/struktur/struktur4.png') }}" alt="Dwi Novita">
-                </div>
-                <div class="member-info">
-                    <h3>Dwi Novita</h3>
-                    <p>Anggota Dept. Kewirausahaan</p>
-                </div>
-            </div>
-
-            <div class="member-card" data-aos="fade-up">
-                <div class="member-image">
-                    <img src="{{ asset('assets/images/struktur/struktur5.png') }}" alt="Kumara Hendy W.">
-                </div>
-                <div class="member-info">
-                    <h3>Kumara Hendy W.</h3>
-                    <p>Anggota Dept. Kewirausahaan</p>
-                </div>
-            </div>
-
-            <div class="member-card" data-aos="fade-up">
-                <div class="member-image">
-                    <img src="{{ asset('assets/images/struktur/struktur6.png') }}" alt="Laili Nur Qomari F.Z.">
-                </div>
-                <div class="member-info">
-                    <h3>Laili Nur Qomari F.Z.</h3>
-                    <p>Anggota Dept. Kewirausahaan</p>
-                </div>
-            </div>
-
-            <div class="member-card" data-aos="fade-up">
-                <div class="member-image">
-                    <img src="{{ asset('assets/images/struktur/struktur7.png') }}" alt="Danisha Kahfi Chilla">
-                </div>
-                <div class="member-info">
-                    <h3>Danisha Kahfi Chilla</h3>
-                    <p>Anggota Dept. Kewirausahaan</p>
-                </div>
-            </div>
-
-            <div class="member-card" data-aos="fade-up">
-                <div class="member-image">
-                    <img src="{{ asset('assets/images/struktur/struktur8.png') }}" alt="Jingga Adelia N.">
-                </div>
-                <div class="member-info">
-                    <h3>Jingga Adelia N.</h3>
-                    <p>Anggota Dept. Kewirausahaan</p>
-                </div>
-            </div>
-
-            <!-- Ajakan Bergabung -->
-            <div class="join-card" data-aos="fade-up">
-                <h3>Ingin Menjadi<br>Mitra Verkoop?</h3>
-
-                <a href="{{ url('/alur-penitipan') }}" class="join-button">
-                    <i class="bi bi-journal-text"></i>
-                    Alur Penitipan
-                </a>
-            </div>
-
-        </div>
+        @else
+            <p class="structure-empty" role="status">Informasi struktur organisasi belum tersedia.</p>
+        @endif
 
     </div>
 </section>

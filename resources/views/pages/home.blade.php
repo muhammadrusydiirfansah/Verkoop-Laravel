@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Verkoop | Kantin Jurusan Kesehatan')
+@section('title', ($homeInformation->get('site-brand')?->label ?? 'Verkoop').' | '.($homeInformation->get('site-brand')?->title ?? 'Kantin Jurusan Kesehatan'))
 @section('html-class', 'home-page')
 @section('body-class', 'home-page')
 

@@ -189,6 +189,14 @@
     object-fit: cover;
 }
 
+.showcase-slide .showcase-image-placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-secondary));
+    color: var(--color-white);
+    font-size: clamp(42px, 10cqi, 100px);
+}
+
 /* Overlay gambar */
 
 .showcase-slide::after {

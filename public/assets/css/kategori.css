@@ -102,6 +102,24 @@
     border-radius: 8px;
 }
 
+.category-card-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--color-page-background);
+    color: var(--color-primary);
+    font-size: 56px;
+}
+
+.category-empty {
+    grid-column: 1 / -1;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
 .category-card-content {
     width: 100%;
     min-height: 140px;

@@ -96,6 +96,56 @@
     margin: 0;
 }
 
+.partner-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.partner-chip {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--color-white);
+    font-size: 11px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.partner-logo,
+.partner-logo-fallback {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 5px;
+}
+
+.partner-logo {
+    padding: 3px;
+    background: var(--color-white);
+    object-fit: contain;
+}
+
+.partner-logo-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 17px;
+}
+
+.partner-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--color-white);
+    font-size: var(--font-size-small);
+}
+
 /* =================================
    BUTTON
 ================================= */
@@ -143,6 +193,10 @@
 ================================= */
 
 @media (max-width: 768px) {
+
+    .partner-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     .partner-container {
         padding: var(--space-5);

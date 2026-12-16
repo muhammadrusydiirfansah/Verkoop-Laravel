@@ -5,105 +5,46 @@
 
         <!-- Heading -->
         <div class="category-heading" data-aos="fade-up">
-            <h2>Kategori Produk</h2>
-
-            <p>
-                Temukan berbagai pilihan produk unggulan Verkoop HMJ
-                Kesehatan yang tersedia dalam beragam kategori, mulai
-                dari makanan, minuman, snack, hingga alat tulis untuk
-                memenuhi kebutuhan sehari-hari.
-            </p>
+            <h2>{{ $homeInformation->get('categories-intro')?->title ?? 'Kategori Produk' }}</h2>
+            <p>{{ $homeInformation->get('categories-intro')?->content ?? 'Temukan berbagai pilihan produk unggulan Verkoop HMJ Kesehatan yang tersedia dalam beragam kategori, mulai dari makanan, minuman, snack, hingga alat tulis untuk memenuhi kebutuhan sehari-hari.' }}</p>
         </div>
 
         <!-- Category Cards -->
         <div class="category-list" data-aos="fade-up">
 
-            <!-- Makanan -->
-            <a href="{{ route('products.index', ['category' => 'makanan-berat']) }}" class="category-card">
-                <img
-                    src="{{ asset('assets/images/kategori/Kategori_Makanan_Berat.jpg') }}"
-                    alt="Makanan Berat"
-                    class="category-card-img">
-                <div class="category-card-content">
-                    <div class="category-title">
-                        <h3>Makanan Berat</h3>
-                        <i class="bi bi-egg-fried"></i>
+            @forelse ($categories as $category)
+                <a href="{{ route('products.index', ['category' => $category->slug]) }}" class="category-card">
+                    @if ($category->public_image_path)
+                        <img
+                            src="{{ asset($category->public_image_path) }}"
+                            alt="{{ $category->name }}"
+                            class="category-card-img">
+                    @else
+                        <span class="category-card-placeholder" aria-hidden="true">
+                            <i class="bi {{ $category->icon ?: 'bi-grid' }}"></i>
+                        </span>
+                    @endif
+                    <div class="category-card-content">
+                        <div class="category-title">
+                            <h3>{{ $category->name }}</h3>
+                            @if ($category->icon)
+                                <i class="bi {{ $category->icon }}"></i>
+                            @endif
+                        </div>
+                        @if ($category->description)
+                            <p>{{ $category->description }}</p>
+                        @endif
                     </div>
-
-                    <p>
-                        Menyediakan berbagai pilihan makanan lezat
-                        dengan cita rasa yang beragam, cocok untuk
-                        memenuhi kebutuhan sehari-hari.
-                    </p>
-                </div>
-            </a>
-
-            <!-- Snack -->
-            <a href="{{ route('products.index', ['category' => 'makanan-ringan']) }}" class="category-card">
-                <img
-                    src="{{ asset('assets/images/kategori/Kategori_Makanan_Ringan.jpg') }}"
-                    alt="Snack"
-                    class="category-card-img">
-                <div class="category-card-content">
-                    <div class="category-title">
-                        <h3>Makanan Ringan</h3>
-                        <i class="bi bi-cookie"></i>
-                    </div>
-
-                    <p>
-                        Menawarkan berbagai pilihan rasa dan jenis,
-                        mulai dari keripik, biskuit, wafer, cocok
-                        untuk membersamai waktu santai.
-                    </p>
-                </div>
-            </a>
-
-            <!-- Minuman -->
-            <a href="{{ route('products.index', ['category' => 'minuman']) }}" class="category-card">
-                <img
-                    src="{{ asset('assets/images/kategori/Kategori_Minuman.jpg') }}"
-                    alt="Minuman"
-                    class="category-card-img">
-
-                <div class="category-card-content">
-                    <div class="category-title">
-                        <h3>Minuman</h3>
-                        <i class="bi bi-cup-straw"></i>
-                    </div>
-
-                    <p>
-                        Menawarkan berbagai pilihan dengan aneka
-                        rasa dan varian, ada yang dingin juga untuk
-                        memenuhi dahaga.
-                    </p>
-                </div>
-            </a>
-
-            <!-- Alat Tulis -->
-            <a href="{{ route('products.index', ['category' => 'alat-tulis']) }}" class="category-card">
-                <img
-                    src="{{ asset('assets/images/kategori/Kategori_Alat_Tulis.jpg') }}"
-                    alt="Alat Tulis"
-                    class="category-card-img">
-                <div class="category-card-content">
-                    <div class="category-title">
-                        <h3>Alat Tulis</h3>
-                        <i class="bi bi-pencil"></i>
-                    </div>
-
-                    <p>
-                        Perlengkapan tulis dan lainnya, seperti
-                        buku, pensil, dan juga ada perlengkapan
-                        lainnya untuk kegiatan belajar.
-                    </p>
-                </div>
-            </a>
+                </a>
+            @empty
+                <p class="category-empty" role="status">Kategori produk belum tersedia.</p>
+            @endforelse
 
         </div>
 
         <!-- Button -->
         <div class="category-footer" data-aos="fade-up">
-            <a href="{{ url('/produk') }}" class="category-more">
+            <a href="{{ route('products.index') }}" class="category-more">
                 Lihat Selengkapnya
                 <i class="bi bi-arrow-up-right"></i>
             </a>
